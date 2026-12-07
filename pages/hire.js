@@ -619,6 +619,15 @@ html,body{overflow-x:hidden}
 /* keep the red circle hugging the title */
 #hm-hire .ink.ink.ink.ink.ink.ink #direction h2,#hm-hire .ink.ink.ink.ink.ink.ink #direction h2[style]{display:inline-block!important;align-self:flex-start!important;width:auto!important}
 @media (max-width:820px){#hm-hire .ink.ink.ink.ink.ink.ink #direction .hTwoVid,#hm-hire .ink.ink.ink.ink.ink.ink #direction .hTwoVid[style]{grid-template-columns:minmax(0,1fr)!important}}
+/* commercial cards: video thumbnail, arrows for brands with several spots */
+#hm-hire .spotThumb{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.55;transition:opacity .25s}
+#hm-hire button:hover > .spotThumb{opacity:.8}
+#hm-hire .spotPager{display:flex;justify-content:flex-end;align-items:center;gap:6px;margin-top:8px;font-family:'Jost',sans-serif;font-size:10px;letter-spacing:.16em;color:var(--ink)}
+#hm-hire .spotPager button{width:26px;height:26px;border-radius:50%;border:1px solid currentColor;background:none;color:inherit;font-size:15px;line-height:1;cursor:pointer;padding:0}
+#hm-hire .spotPager button:hover{background:#B8232F;border-color:#B8232F;color:#fff}
+#hm-hire .spotPager > span{padding:0 4px}
+#hm-hire .spotSoon{position:absolute;top:10px;left:12px;z-index:3;font-family:'Jost',sans-serif;font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:#CFC5B6}
+@media (max-width:820px){#hm-hire .thm .hPol,#hm-hire .thm .hPol[style]{grid-template-columns:minmax(0,1fr)!important}}
 
 
 /* ---- CARRD FIXES (added for the embed) ----
@@ -854,16 +863,16 @@ const TPL = `<div class="inkScroll" ref="{{setInk}}"><span id="top" aria-hidden=
 </div>
 <div class="hScrollNav"><button type="button" data-dir="-1" aria-label="Scroll left" onClick="{{scrollSib}}">←</button><button type="button" data-dir="1" aria-label="Scroll right" onClick="{{scrollSib}}">→</button></div>
 <div class="hSpots" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 26px">
-<sc-for list="{{spots}}" as="v" hint-placeholder-count="8"><button type="button" aria-label="Play {{v.brand}}" style="position: relative; aspect-ratio: 16 / 9; padding: 0; border: 0; background: {{v.bg}}; color: var(--ink); cursor: pointer; overflow: hidden; text-align: left"><span aria-hidden="true" style="position: absolute; left: 50%; top: 46%; width: 50px; height: 50px; margin: -25px 0 0 -25px; border-radius: 50%; border: 1px solid rgba(var(--rgb),0.8); display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 20 20"><path d="M6 3 L17 10 L6 17 Z" fill="currentColor"></path></svg></span><span style="position: absolute; left: 0; right: 0; bottom: 0; padding: 30px 16px 12px; background: linear-gradient(180deg, rgba(14,12,11,0), rgba(14,12,11,0.85)); display: flex; justify-content: space-between; align-items: baseline"><span class="spotBrand" style="font-size: 24px">{{v.brand}}</span><span style="font-family: 'Jost', sans-serif; font-size: 9.5px; letter-spacing: 0.24em; text-transform: uppercase; color: #CFC5B6">{{v.kind}}</span></span></button></sc-for>
+<sc-for list="{{spots}}" as="v" hint-placeholder-count="8"><div class="spotWrap" style="position: relative"><button type="button" aria-label="{{v.label}}" onClick="{{v.play}}" style="position: relative; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 0; background: {{v.bg}}; color: var(--ink); cursor: pointer; overflow: hidden; text-align: left"><sc-if value="{{v.has}}" hint-placeholder-val="{{ true }}"><i class="spotThumb" style="background-image: url({{v.thumb}})"></i></sc-if><span aria-hidden="true" style="position: absolute; left: 50%; top: 46%; width: 50px; height: 50px; margin: -25px 0 0 -25px; border-radius: 50%; border: 1px solid rgba(var(--rgb),0.8); display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 20 20"><path d="M6 3 L17 10 L6 17 Z" fill="currentColor"></path></svg></span><span style="position: absolute; left: 0; right: 0; bottom: 0; padding: 30px 16px 12px; background: linear-gradient(180deg, rgba(14,12,11,0), rgba(14,12,11,0.85)); display: flex; justify-content: space-between; align-items: baseline"><span class="spotBrand" style="font-size: 24px">{{v.brand}}</span><span style="font-family: 'Jost', sans-serif; font-size: 9.5px; letter-spacing: 0.24em; text-transform: uppercase; color: #CFC5B6">{{v.kind}}</span></span></button><sc-if value="{{v.many}}" hint-placeholder-val="{{ false }}"><span class="spotPager"><button type="button" title="Previous {{v.brand}} spot" onClick="{{v.prev}}">‹</button><span>{{v.pos}}</span><button type="button" title="Next {{v.brand}} spot" onClick="{{v.next}}">›</button></span></sc-if><sc-if value="{{v.none}}" hint-placeholder-val="{{ false }}"><span class="spotSoon">Clip coming soon</span></sc-if></div></sc-for>
 </div>
 <div class="hScrollNav wallNav"><span class="wallLbl">The client list</span><button type="button" data-dir="-1" aria-label="Scroll clients left" onClick="{{scrollSib}}">←</button><button type="button" data-dir="1" aria-label="Scroll clients right" onClick="{{scrollSib}}">→</button></div>
 <div class="hWall" style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 22px 44px; margin-top: 40px; padding: 0 10px">
 <sc-for list="{{logos}}" as="l" hint-placeholder-count="33"><div style="display: flex; align-items: center; justify-content: center; height: 48px"><img src="{{l.src}}" alt="{{l.alt}}" width="{{l.w}}" height="{{l.h}}" style="width: {{l.w}}px; height: {{l.h}}px; transform: scale(0.85); filter: var(--logoF); opacity: var(--logoO)"></div></sc-for>
 </div>
 <p style="margin: 20px 0 0; font-family: 'Fraunces', Georgia, serif; font-size: 18px; line-height: 1.8; color: var(--soft); text-align: center">{{moreClients}}</p>
-<div class="hPol" style="display: grid; grid-template-columns: 200px repeat(3, minmax(0, 1fr)); gap: 14px; align-items: center; margin-top: 34px; padding-top: 22px; border-top: 1px solid rgba(var(--rgb),0.2)">
+<div class="hPol" style="display: grid; grid-template-columns: 200px repeat(4, minmax(0, 1fr)); gap: 14px; align-items: center; margin-top: 34px; padding-top: 22px; border-top: 1px solid rgba(var(--rgb),0.2)">
 <div><h3 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-style: italic; font-weight: 400; font-size: 30px; line-height: 1">Political</h3><span style="display: block; margin-top: 8px; font-family: 'Jost', sans-serif; font-size: 9.5px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--mute)">Campaign</span><p style="margin: 10px 0 0; font-size: 12.5px; line-height: 1.45; color: var(--mute)">Voicing a political spot is a job, not an endorsement. My work doesn't mean I support any or all of these candidates or their policies.</p></div>
-<div class="hScrollNav"><button type="button" data-dir="-1" aria-label="Scroll left" onClick="{{scrollSib}}">←</button><button type="button" data-dir="1" aria-label="Scroll right" onClick="{{scrollSib}}">→</button></div><div class="hPolRow"><sc-for list="{{polSpots}}" as="v" hint-placeholder-count="3"><button type="button" aria-label="Play {{v.brand}}" style="position: relative; aspect-ratio: 16 / 9; padding: 0; border: 1px solid rgba(var(--rgb),0.18); background: {{v.bg}}; color: var(--ink); cursor: pointer; text-align: left"><span aria-hidden="true" style="position: absolute; left: 50%; top: 42%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; border: 1px solid rgba(var(--rgb),0.7); display: flex; align-items: center; justify-content: center"><svg width="10" height="10" viewBox="0 0 20 20"><path d="M6 3 L17 10 L6 17 Z" fill="currentColor"></path></svg></span><span class="spotBrand" style="position: absolute; left: 12px; bottom: 9px; font-size: 16px">{{v.brand}}</span></button></sc-for></div>
+<div class="hScrollNav"><button type="button" data-dir="-1" aria-label="Scroll left" onClick="{{scrollSib}}">←</button><button type="button" data-dir="1" aria-label="Scroll right" onClick="{{scrollSib}}">→</button></div><div class="hPolRow"><sc-for list="{{polSpots}}" as="v" hint-placeholder-count="4"><button type="button" aria-label="{{v.label}}" onClick="{{v.play}}" style="position: relative; overflow: hidden; aspect-ratio: 16 / 9; padding: 0; border: 1px solid rgba(var(--rgb),0.18); background: {{v.bg}}; color: var(--ink); cursor: pointer; text-align: left"><sc-if value="{{v.has}}" hint-placeholder-val="{{ true }}"><i class="spotThumb" style="background-image: url({{v.thumb}})"></i></sc-if><span aria-hidden="true" style="position: absolute; left: 50%; top: 42%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; border: 1px solid rgba(var(--rgb),0.7); display: flex; align-items: center; justify-content: center"><svg width="10" height="10" viewBox="0 0 20 20"><path d="M6 3 L17 10 L6 17 Z" fill="currentColor"></path></svg></span><span class="spotBrand" style="position: absolute; left: 12px; bottom: 9px; font-size: 16px">{{v.brand}}</span></button></sc-for></div>
 </div>
 <span class="trans">CUT TO:</span>
 </section>
@@ -958,7 +967,7 @@ const TPL = `<div class="inkScroll" ref="{{setInk}}"><span id="top" aria-hidden=
 <!-- my originals -->
 <h3 style="margin: 54px 0 0; font-weight: 400; font-style: italic; font-size: 34px">Original music</h3>
 <div class="hSplit" style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; margin-top: 16px; align-items: start">
-<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px"><span style="position: relative; display: block; aspect-ratio: 16 / 9; background: #120D11"><iframe src="{{hollowSrc}}" title="Hollow" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen="" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0"></iframe></span><figcaption style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><span style="font-weight: 400; font-size: 21px">Hollow</span><span style="font-family: 'Jost', sans-serif; font-size: 9.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--mute)">Original · 10.31.25</span></figcaption></figure>
+<div style="display: flex; flex-direction: column; gap: 26px"><figure style="margin: 0; display: flex; flex-direction: column; gap: 10px"><span style="position: relative; display: block; aspect-ratio: 16 / 9; background: #120D11"><iframe src="{{hollowSrc}}" title="Hollow" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen="" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0"></iframe></span><figcaption style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><span style="font-weight: 400; font-size: 21px">Hollow</span><span style="font-family: 'Jost', sans-serif; font-size: 9.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--mute)">Original · 10.31.25</span></figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; gap: 10px"><span style="position: relative; display: block; aspect-ratio: 16 / 9; background: #120D11"><iframe src="https://www.youtube-nocookie.com/embed/B8tOk0ukAEw?rel=0" title="In-character singing: AFK Journey Reddit AMA" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen="" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0"></iframe></span><figcaption style="display: flex; flex-direction: column; gap: 6px"><span style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><span style="font-weight: 400; font-size: 21px">AFK Journey Reddit AMA</span><span style="font-family: 'Jost', sans-serif; font-size: 9.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--mute)">In-character singing</span></span><span style="font-size: 15.5px; line-height: 1.55; color: var(--soft)">I was asked to do a Reddit AMA for my fan-favorite character, Gala, and debuted this there. <a href="{{amaHref}}" target="_blank" rel="noopener" style="color: inherit; text-decoration: none; border-bottom: 1px solid var(--acc); white-space: nowrap">Read the AMA ↗</a></span></figcaption></figure></div>
 <div style="display: flex; flex-direction: column; gap: 10px">
 <sc-for list="{{scTracks}}" as="s" hint-placeholder-count="5"><iframe src="{{s.src}}" title="{{s.t}} on SoundCloud" loading="lazy" allow="autoplay" style="display: block; width: 100%; height: 116px; border: 0"></iframe></sc-for>
 <a href="https://soundcloud.com/mrsmissyms" target="_blank" rel="noopener" style="font-family: 'Jost', sans-serif; font-size: 10.5px; letter-spacing: 0.3em; text-transform: uppercase; text-decoration: none; border-bottom: 1px solid var(--acc); align-self: flex-start; margin-top: 4px">More on SoundCloud ↗</a>
@@ -1080,6 +1089,16 @@ const TPL = `<div class="inkScroll" ref="{{setInk}}"><span id="top" aria-hidden=
 <span style="display: flex; flex-direction: column; align-items: center; gap: 10px"><img class="onL" src="@@A:images/logo-black.png@@" alt="" width="34" height="34" style="width: 34px; height: 34px"><img class="onD" src="@@A:images/logo-white.png@@" alt="" width="34" height="34" style="width: 34px; height: 34px"><span class="fri" style="font-size: 23px; letter-spacing: 0; text-transform: none; color: var(--badgeInk)">Let's make something badass!</span></span>
 <span style="text-align: right">© 2026</span>
 </footer>
+
+<!-- ===== SPOT POP-UP: plays whichever commercial card was clicked ===== -->
+<sc-if value="{{spotOpen}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-modal="true" aria-label="Commercial spot" onClick="{{closeSpot}}" style="position: fixed; inset: 0; z-index: 50; background: rgba(12,8,11,0.88); display: flex; align-items: center; justify-content: center; padding: 48px">
+<div onClick="{{stop}}" style="position: relative; width: 100%; max-width: 980px; aspect-ratio: 16 / 9; background: #000; box-shadow: 0 30px 80px rgba(0,0,0,0.6)">
+<iframe src="{{spotPop}}" title="Commercial spot" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen="" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0"></iframe>
+<button type="button" onClick="{{closeSpot}}" aria-label="Close the video" style="position: absolute; top: -46px; right: 0; width: 40px; height: 40px; padding: 0; border: 1px solid rgba(243,230,234,0.5); border-radius: 50%; background: none; color: #F3E6EA; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4 L16 16 M16 4 L4 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button>
+</div>
+</div>
+</sc-if>
 
 <!-- ===== REEL POP-UP (sound on) ===== -->
 <sc-if value="{{reelOpen}}" hint-placeholder-val="{{ false }}">
@@ -1704,6 +1723,15 @@ function sgCopy(t) {
   const fb = () => { try { const a = document.createElement('textarea'); a.value = t; a.setAttribute('readonly', ''); a.style.position = 'fixed'; a.style.top = '0'; a.style.opacity = '0'; document.body.appendChild(a); a.select(); a.setSelectionRange(0, t.length); document.execCommand('copy'); a.remove(); } catch (e) {} };
   try { if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).catch(fb); else fb(); } catch (e) { fb(); }
 }
+// one commercial card: which spot is showing, arrows, thumbnail, and play
+function spotCard(self, v, key) {
+  const ix = (self.state.spotIx || {})[key] || 0, n = v.vids.length, id = n ? v.vids[ix % n] : '';
+  const turn = (d) => (e) => { if (e && e.stopPropagation) e.stopPropagation(); const m = Object.assign({}, self.state.spotIx || {}); m[key] = (ix + d + n) % n; self.setState({ spotIx: m }); };
+  return { brand: v.brand, kind: v.kind, has: !!n, none: !n, many: n > 1, pos: (ix % (n || 1)) + 1 + ' / ' + n,
+    thumb: id ? 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg' : '', label: n ? 'Play ' + v.brand : v.brand + ', clip coming soon',
+    bg: 'linear-gradient(160deg, var(--panel2), var(--panel))',
+    play: () => { if (id) self.setState({ spotVid: id }); }, prev: turn(-1), next: turn(1) };
+}
 
 // ----------------------------------------------------------------------
 // THE PAGE BRAIN: renderVals() hands the page everything it shows. Links like resumePdf, specsPdf, rawSrc, ongoing, faq and reps are in here. Edit the values, not the plumbing.
@@ -1796,21 +1824,27 @@ class Component extends DCLogic {
       chipsRight: () => { if (this.chipEl) this.chipEl.scrollBy({ left: 240, behavior: 'smooth' }); },
       copyLabel: this.state.copied ? 'Copied' : 'Copy my email',
       copyEmail: () => { sgCopy('melissamedinavo@gmail.com'); this.setState({ copied: true }); clearTimeout(this.ct); this.ct = setTimeout(() => this.setState({ copied: false }), 2200); },
+      // COMMERCIAL SPOTS: vids = YouTube IDs. More than one ID shows little arrows on the card.
       spots: [
-        { brand: 'JC Penney', kind: 'Brand voice · TV', bg: 'linear-gradient(160deg, var(--panel2), var(--panel))' },
-        { brand: 'Clorox', kind: 'TV', bg: 'linear-gradient(160deg, var(--panel2), var(--panel))' },
-        { brand: 'Progressive', kind: 'TV', bg: 'linear-gradient(160deg, var(--panel2), var(--panel))' },
-        { brand: 'Tremfya', kind: 'TV', bg: 'linear-gradient(160deg, var(--panel2), var(--panel))' },
-        { brand: 'Toyota', kind: 'TV', bg: 'linear-gradient(160deg, var(--panel2), var(--panel))' },
-        { brand: 'Xbox', kind: 'TV', bg: 'linear-gradient(160deg, var(--panel2), var(--panel))' },
-        { brand: 'Jumex', kind: 'TV', bg: 'linear-gradient(160deg, var(--panel2), var(--panel))' },
-        { brand: 'ZipRecruiter', kind: 'TV', bg: 'linear-gradient(160deg, var(--panel2), var(--panel))' }
-      ],
+        { brand: 'JC Penney', kind: 'Brand voice', vids: ['5A6mYD1p4zk', '2lM7fR_mwjY', 'nW4Al7wzknk', 'S-Jf4J6FTV8'] },
+        { brand: 'Clorox', kind: 'TV', vids: ['rPGm_7oUmuk', 'PkI3dSXdCPc'] },
+        { brand: 'Progressive', kind: 'TV', vids: ['EfWaH-c8Xys'] },
+        { brand: 'Xbox', kind: 'TV', vids: ['Ij19McAONjg'] },
+        { brand: 'Jumex', kind: 'TV', vids: ['tCtEDukHyPA'] },
+        { brand: 'ZipRecruiter', kind: 'TV', vids: ['ClhBprBfcqE'] },
+        { brand: 'Tremfya', kind: 'TV', vids: [] },
+        { brand: 'Toyota', kind: 'TV', vids: [] }
+      ].map((v, i) => spotCard(this, v, 's' + i)),
+      // POLITICAL: first one shows first
       polSpots: [
-        { brand: '[Campaign]', bg: 'linear-gradient(160deg, var(--panel2), var(--panel))' },
-        { brand: '[Campaign]', bg: 'linear-gradient(160deg, var(--panel2), var(--panel))' },
-        { brand: '[Campaign]', bg: 'linear-gradient(160deg, var(--panel2), var(--panel))' }
-      ],
+        { brand: 'Campaign', kind: 'Political', vids: ['O92KZ4iogD4'] },
+        { brand: 'Campaign', kind: 'Political', vids: ['TdQ7M4pQAqU'] },
+        { brand: 'Campaign', kind: 'Political', vids: ['s15EsCHrt5M'] },
+        { brand: 'Campaign', kind: 'Political', vids: ['17Lm15MGrfo'] }
+      ].map((v, i) => spotCard(this, v, 'p' + i)),
+      spotOpen: !!this.state.spotVid,
+      spotPop: this.state.spotVid ? 'https://www.youtube-nocookie.com/embed/' + this.state.spotVid + '?autoplay=1&rel=0&modestbranding=1&playsinline=1' : '',
+      closeSpot: () => this.setState({ spotVid: null }),
       logos: [
         { src: '@@A:images/logo-aflac.png@@', alt: 'Aflac', w: 86, h: 30 },
         { src: '@@A:images/logo-aldi.png@@', alt: 'Aldi', w: 37, h: 44 },
@@ -1900,6 +1934,7 @@ class Component extends DCLogic {
         { t: 'Willow Wolf: Yet to Die · Piggy', by: 'Bslick & Melissa Medína', href: 'https://www.youtube.com/watch?v=CVK_740CoMY' }
       ],
       hollowSrc: 'https://www.youtube-nocookie.com/embed/FLZXeghzH6k?rel=0',
+      amaHref: 'https://www.reddit.com/r/AFKJourney/', // AMA: swap in the link to the actual AMA thread
       scTracks: ['trollabundin', 'good-enough', 'la-llorona', 'is-there-life-on-mars', 'dlnbtb'].map((s) => ({ t: s, src: 'https://w.soundcloud.com/player/?url=' + encodeURIComponent('https://soundcloud.com/mrsmissyms/' + s) + '&color=%234e1f45&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&visual=false&show_artwork=false&color=%23b8232f' })),
             shows: dramaList().map((d, i) => { const on = i === this.state.show; return { show: d.show, art: d.art, hasArt: !!d.art, noArt: !d.art, more: '+' + d.eps.length, count: d.eps.length + (d.eps.length === 1 ? ' episode' : (d.art ? ' episodes' : ' shows')), selected: on ? 'true' : 'false', bg: on ? 'var(--ink)' : 'var(--bg)', ink: on ? 'var(--bg)' : 'var(--ink)', line: on ? 'var(--ink)' : 'rgba(var(--rgb),0.25)', pick: () => this.setState({ show: i }) }; }),
       curShow: (() => { const d = dramaList()[this.state.show]; return { blurb: d.blurb, eps: d.eps.map((e) => ({ t: e.t, art: e.art, hasArt: !!e.art, role: e.role, hasRole: !!e.role, roleTxt: /^(Also|My|")/.test(e.role) || e.role === 'Narrator' ? e.role : 'as ' + e.role, date: e.date || '', href: e.href || '#audiodramas' })) }; })(),

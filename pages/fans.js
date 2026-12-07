@@ -815,7 +815,7 @@ const TPL = `<div class="inkScroll" ref="{{setInk}}"><span id="top" aria-hidden=
      Nothing personal on purpose. The links under my signature are my socials
      and fan wikis. Bluesky still needs my handle.
      ======================================================================== -->
-<section id="hello" class="fHello fHi" style="padding: 70px 48px 70px"><figure class="hiPhoto"><span class="tape" aria-hidden="true"></span><img src="@@A:images/headshot-window.jpg@@" alt="Melissa Medína"></figure><p class="hLede hScript" style="margin: 0; font-size: 46px; line-height: 1.15">Hey there!<br><span class="nw">This part's for <span>you</span>.</span></p><div class="dlg2"><p class="cue">MELISSA</p><p class="par">(warmly, to you)</p><p class="line">If a character you love led you here, thank you for following them all the way over. Every one of these roles was made for people like you, so since you're here... I'm glad you're here. Thanks for being curious!</p><p class="line">Come find me at a con, grab a signed print, or just say hi online.</p></div><div class="sig"><span class="sOff">With love,</span><span class="sName">Melissa<svg class="heart" viewBox="0 0 80 72" aria-hidden="true"><path d="M40 66 C 14 46, 2 30, 8 16 C 14 2, 34 4, 40 20 C 46 4, 66 2, 72 16 C 78 30, 64 48, 40 66"></path><path d="M14 18 L30 10 M11 27 L38 14 M13 36 L50 16 M18 44 L62 14 M24 51 L68 22 M30 57 L70 31 M36 62 L64 42"></path></svg></span></div><div class="hiLinks"><a href="https://x.com/melissamedinavo" target="_blank" rel="noopener" style="text-decoration: none">X</a><a href="#bsky" style="text-decoration: none">Bluesky</a><a href="https://www.instagram.com/melissamedinavo/" target="_blank" rel="noopener" style="text-decoration: none">Instagram</a><a href="https://www.imdb.com/name/nm10556515/" target="_blank" rel="noopener" style="text-decoration: none">IMDb</a><a href="https://starwars.fandom.com/wiki/Melissa_Medina" target="_blank" rel="noopener">Wookieepedia</a><a href="https://www.behindthevoiceactors.com/Melissa-Medina/" target="_blank" rel="noopener">Behind The Voice Actors</a></div></section>
+<section id="hello" class="fHello fHi" style="padding: 70px 48px 70px"><figure class="hiPhoto"><span class="tape" aria-hidden="true"></span><img src="@@A:images/headshot-window.jpg@@" alt="Melissa Medína"></figure><p class="hLede hScript" style="margin: 0; font-size: 46px; line-height: 1.15">Hey there!<br><span class="nw">This part's for <span>you</span>.</span></p><div class="dlg2"><p class="cue">MELISSA</p><p class="par">(warmly, to you)</p><p class="line">If a character you love led you here, thank you for following them all the way over. Every one of these roles was made for people like you, so since you're here... welcome. Thanks for being curious!</p><p class="line">Come find me at a con, grab a signed print, or just say hi online.</p></div><div class="sig"><span class="sOff">With love,</span><span class="sName">Melissa<svg class="heart" viewBox="0 0 80 72" aria-hidden="true"><path d="M40 66 C 14 46, 2 30, 8 16 C 14 2, 34 4, 40 20 C 46 4, 66 2, 72 16 C 78 30, 64 48, 40 66"></path><path d="M14 18 L30 10 M11 27 L38 14 M13 36 L50 16 M18 44 L62 14 M24 51 L68 22 M30 57 L70 31 M36 62 L64 42"></path></svg></span></div><div class="hiLinks"><a href="https://x.com/melissamedinavo" target="_blank" rel="noopener" style="text-decoration: none">X</a><a href="#bsky" style="text-decoration: none">Bluesky</a><a href="https://www.instagram.com/melissamedinavo/" target="_blank" rel="noopener" style="text-decoration: none">Instagram</a><a href="https://www.imdb.com/name/nm10556515/" target="_blank" rel="noopener" style="text-decoration: none">IMDb</a><a href="https://starwars.fandom.com/wiki/Melissa_Medina" target="_blank" rel="noopener">Wookieepedia</a><a href="https://www.behindthevoiceactors.com/Melissa-Medina/" target="_blank" rel="noopener">Behind The Voice Actors</a></div></section>
 
 <!-- ===== ROLES: same list as the Hire page. Paste a YouTube ID in clip to turn on the video. Edit charList() at the bottom ===== -->
 <section id="roles" style="padding: 30px 48px 80px"><span class="slug">INT. GREEN ROOM. LATER.</span>
@@ -931,7 +931,7 @@ const TPL = `<div class="inkScroll" ref="{{setInk}}"><span id="top" aria-hidden=
 <div style="padding: 70px 48px; display: flex; flex-direction: column; gap: 14px">
 <span style="font-family: 'Jost', sans-serif; font-size: 10.5px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--mute)">Where I'll be</span>
 <ul style="list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink)">
-<sc-for list="{{cons}}" as="k" hint-placeholder-count="5"><li style="display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; padding: 15px 0; border-bottom: 1px solid rgba(var(--rgb),0.2)"><span style="font-family: 'Jost', sans-serif; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--mute); padding-top: 6px">{{k.when}}</span><span style="font-family: 'Fraunces', Georgia, serif; font-size: 26px; line-height: 1.1">{{k.name}}</span></li></sc-for>
+<sc-for list="{{cons}}" as="k" hint-placeholder-count="5"><li style="display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; padding: 15px 0; border-bottom: 1px solid rgba(var(--rgb),0.2)"><span style="font-family: 'Jost', sans-serif; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--mute); padding-top: 6px">{{k.when}}</span><span style="font-family: 'Fraunces', Georgia, serif; font-size: 26px; line-height: 1.1; text-decoration: {{k.deco}}; text-decoration-color: #B8232F; text-decoration-thickness: 2px; opacity: {{k.op}}">{{k.name}}</span></li></sc-for>
 </ul><p class="conNote">Don't see your con? Ask them for me, and tag @melissamedinavo so I see it too.</p>
 </div>
 </div>
@@ -1081,7 +1081,7 @@ const TPL = `<div class="inkScroll" ref="{{setInk}}"><span id="top" aria-hidden=
 <div class="fTwo" style="display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 56px; margin-top: 34px">
 <div style="display: flex; flex-direction: column; gap: 14px">
 <span style="font-family: 'Jost', sans-serif; font-size: 10.5px; letter-spacing: 0.3em; text-transform: uppercase; color: #E7BEDB">Short bio</span>
-<p style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-size: 22px; line-height: 1.45">Melissa Medína is a voice, mocap and singing actor known for Callis in Borderlands 4, which won Best Female Video Game Performance at the One Voice Awards, plus Warframe: 1999, Starfield and Star Wars: The Old Republic. Based in Minnesota, they work with studios in 23 countries.</p>
+<p style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-size: 20px; line-height: 1.55">Melissa Medína is an award-winning voice actor, singer and voice director with credits on many of the industry’s biggest game franchises. Their voice also spans anime, animation, film, trailers, TV promos and commercials, but storytelling sits at the centre of every role.</p><p style="margin: 14px 0 0; font-family: 'Fraunces', Georgia, serif; font-size: 17.5px; line-height: 1.55">Music runs just as deep. A classically trained singer, Melissa collaborates with composers, singing for games, animation and film.</p><p style="margin: 14px 0 0; font-family: 'Fraunces', Georgia, serif; font-size: 17.5px; line-height: 1.55">They also direct voice sessions for clients in more than 18 countries, including projects performed in English, Spanish &amp; Nahuatl, with a specialty in fantasy languages &amp; conlangs. Melissa also co-founded Scary Good Studio, an audio post-production company.</p><p style="margin: 14px 0 0; font-family: 'Fraunces', Georgia, serif; font-size: 17.5px; line-height: 1.55">Before voice acting, Melissa hopped careers from finance, to tech support, healthcare to data science, and is passionate about tech literacy in the arts, advising and writing content for SAG-AFTRA and NAVA. As a queer, disabled Latino artist, they advocate for and embody true diversity across production.</p>
 <p style="margin: 6px 0 0; font-size: 17px; line-height: 1.55; color: #E9D6E2">Please use the headshots and art in this kit. They're protected against AI use, so use these instead of any other pictures.</p>
 </div>
 <ul style="list-style: none; margin: 0; padding: 0; border-top: 1px solid #F3E6EA">
@@ -1093,7 +1093,7 @@ const TPL = `<div class="inkScroll" ref="{{setInk}}"><span id="top" aria-hidden=
 </section>
 
 <!-- ===== FOOTER: socials, logo, sign-off ===== -->
-<p class="credit">No AI used. Website lovingly developed by Melissa Medína, <a href="https://dirtylinestudio.com" target="_blank" rel="noopener">Dirtyline Studio</a> and <a href="https://envato.com" target="_blank" rel="noopener">Envato</a>.</p>
+<p class="credit">No AI used. Website lovingly developed by Melissa Medína, <a href="https://dirtylinestudio.com" target="_blank" rel="noopener">Dirtyline Studio</a> and <a href="https://creativemarket.com" target="_blank" rel="noopener">Creative Market</a>.</p>
 
 
 <!-- ========================================================================
@@ -1181,6 +1181,12 @@ document.addEventListener('click', (e) => {
   const a = e.target.closest && e.target.closest('#hm-fans a[data-jump]'); if (!a) return;
   e.preventDefault(); e.stopPropagation();
   const id = a.dataset.jump; if (!id) return;
+  if (id === 'top') { // BACK TO TOP: scroll the whole window (and anything scrollable inside it) to the very top
+    const sm = { top: 0, behavior: 'smooth' };
+    window.scrollTo(sm); if (document.scrollingElement) document.scrollingElement.scrollTo(sm);
+    let p = a.parentElement; while (p) { if (p.scrollTop > 0) p.scrollTo(sm); p = p.parentElement; }
+    return;
+  }
   const el = document.getElementById('hm-fans').querySelector('#' + CSS.escape(id));
   if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }, true);
@@ -1531,9 +1537,9 @@ const price = { '11x17': '$35' }; // PRINT PRICES: add a size here, like '8x10':
         };
       })(),
       cons: [
-        { when: 'Mar 9–13', name: 'GDC' },
-        { when: 'Mar 26–29', name: 'VO Atlanta' },
-        { when: 'Aug 15–19', name: 'ExcaliburCon' }
+        { when: 'Mar 9–13', name: 'GDC', deco: 'none', op: 1 },
+        { when: 'Mar 26–29', name: 'VO Atlanta', deco: 'line-through', op: 0.55 },
+        { when: 'Aug 15–19', name: 'ExcaliburCon', deco: 'none', op: 1 }
       ],
       topics: ['Horror movies', 'Sci-fi movies', 'True horror', 'True crime', 'Food', 'AI in entertainment', 'Data science', 'VO when you don’t live in LA', 'Strong women in media', 'Latino culture in entertainment', 'VO in games', 'VO in commercials', 'Social media for VOs', 'Self-care for VOs'],
       prints: [

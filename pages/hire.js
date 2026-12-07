@@ -688,8 +688,8 @@ const TPL = `<div class="inkScroll" ref="{{setInk}}"><span id="top" aria-hidden=
      Plain text. Edit the words right here.
      ======================================================================== -->
 <section class="hSplit" style="padding: 70px 48px 10px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 56px; align-items: start">
-<div style="display: flex; flex-direction: column; gap: 28px"><p class="hLede hScript" style="margin: 0; font-size: 46px; line-height: 1.15">A distinctive voice with <span>real life</span> in it</p><div class="dlg2"><p class="cue">MELISSA</p><p class="par">(grounded, cinematic)</p><p class="line">Grounded, cinematic performances that move audiences around the world, plus every other style your story calls for. You're in the right place.</p></div>
-<p class="hRange" style="margin: 0; font-size: 18px; line-height: 1.6; color: var(--soft)"><span style="font-family: 'Jost', sans-serif; font-weight: 500; font-size: 10.5px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--acc)">Range, for real</span><br>From heroes across multiverses to cybernetic villains, mothers and daughters at every stage of life, and anime cuties to broody antiheroes. When a project needs a role to feel more human, alive, endearing, complex or deep, I'm often the one they bring in.</p>
+<div style="display: flex; flex-direction: column; gap: 28px"><p class="hLede hScript" style="margin: 0; font-size: 46px; line-height: 1.15">A distinctive voice with <span>real life</span> in it</p><div class="dlg2"><p class="cue">MELISSA</p><p class="par">(warmly)</p><p class="line">Take a look around and let me know if you think we can work together. I genuinely love doing this.</p></div>
+<p class="hRange" style="margin: 0; font-size: 18px; line-height: 1.6; color: var(--soft)"><span style="font-family: 'Jost', sans-serif; font-weight: 500; font-size: 10.5px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--acc)">Jack of all trades, master of… a few</span><br>If you need complexity, vulnerability, strength, depth, range, or general creativity, you're in the right place. I play everything from heroes across multiverses to cybernetic villains, spider queens, zealots, mothers and their daughters, characters through every stage of life, anime cuties and broody antiheroes. If you have something that makes you think “how the hell am I gonna do that?!” give me a shout.</p>
 <div id="demos" class="tPlayer"><span class="tape" aria-hidden="true"></span><span class="tape t2" aria-hidden="true"></span><span class="pnote">games first!</span>
 <div style="display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 22px; align-items: center; padding: 18px 22px; border: 1px solid rgba(var(--rgb),0.18); background: linear-gradient(100deg, var(--panel), var(--bg))">
 <button type="button" onClick="{{dToggle}}" aria-label="{{dPlayLabel}}" style="width: 50px; height: 50px; border-radius: 50%; border: 0; background: var(--ink); color: var(--bg); cursor: pointer; display: flex; align-items: center; justify-content: center"><sc-if value="{{dPlaying}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 H8 V17 H5 Z M12 3 H15 V17 H12 Z" fill="currentColor"></path></svg></sc-if><sc-if value="{{dPaused}}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3 L17 10 L6 17 Z" fill="currentColor"></path></svg></sc-if></button>
@@ -1067,7 +1067,7 @@ const TPL = `<div class="inkScroll" ref="{{setInk}}"><span id="top" aria-hidden=
 </section>
 
 <!-- ===== FOOTER: socials, logo, sign-off ===== -->
-<p class="credit">No AI used. Website lovingly developed by Melissa Medína, <a href="https://dirtylinestudio.com" target="_blank" rel="noopener">Dirtyline Studio</a> and <a href="https://envato.com" target="_blank" rel="noopener">Envato</a>.</p>
+<p class="credit">No AI used. Website lovingly developed by Melissa Medína, <a href="https://dirtylinestudio.com" target="_blank" rel="noopener">Dirtyline Studio</a> and <a href="https://creativemarket.com" target="_blank" rel="noopener">Creative Market</a>.</p>
 
 
 <!-- ========================================================================
@@ -1154,6 +1154,12 @@ document.addEventListener('click', (e) => {
   const a = e.target.closest && e.target.closest('#hm-hire a[data-jump]'); if (!a) return;
   e.preventDefault(); e.stopPropagation();
   const id = a.dataset.jump; if (!id) return;
+  if (id === 'top') { // BACK TO TOP: scroll the whole window (and anything scrollable inside it) to the very top
+    const sm = { top: 0, behavior: 'smooth' };
+    window.scrollTo(sm); if (document.scrollingElement) document.scrollingElement.scrollTo(sm);
+    let p = a.parentElement; while (p) { if (p.scrollTop > 0) p.scrollTo(sm); p = p.parentElement; }
+    return;
+  }
   const el = document.getElementById('hm-hire').querySelector('#' + CSS.escape(id));
   if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }, true);
@@ -1813,35 +1819,29 @@ class Component extends DCLogic {
         { src: '@@A:images/logo-white-cafebustelo.png@@', alt: 'Café Bustelo', w: 77, h: 34 },
         { src: '@@A:images/logo-white-capitalone.png@@', alt: 'Capital One', w: 85, h: 31 },
         { src: '@@A:images/logo-chase.png@@', alt: 'Chase', w: 118, h: 22 },
-        { src: '@@A:images/logo-clorox.png@@', alt: 'Clorox', w: 67, h: 39 },
         { src: '@@A:images/logo-white-elmonterey.png@@', alt: 'El Monterey', w: 83, h: 31 },
         { src: '@@A:images/logo-esteelauder.png@@', alt: 'Estée Lauder', w: 66, h: 39 },
         { src: '@@A:images/logo-white-generalmills.png@@', alt: 'General Mills', w: 67, h: 39 },
         { src: '@@A:images/logo-white-goldmansachs.png@@', alt: 'Goldman Sachs', w: 78, h: 33 },
         { src: '@@A:images/logo-google.png@@', alt: 'Google', w: 89, h: 29 },
         { src: '@@A:images/logo-instacart.png@@', alt: 'Instacart', w: 129, h: 20 },
-        { src: '@@A:images/logo-jcpenney.png@@', alt: 'JC Penney', w: 87, h: 30 },
-        { src: '@@A:images/logo-white-jumex.png@@', alt: 'Jumex', w: 94, h: 28 },
         { src: '@@A:images/logo-white-kotex.png@@', alt: 'Kotex', w: 90, h: 29 },
         { src: '@@A:images/logo-lexus.png@@', alt: 'Lexus', w: 123, h: 21 },
         { src: '@@A:images/logo-libertymutual.png@@', alt: 'Liberty Mutual', w: 107, h: 24 },
         { src: '@@A:images/logo-mcdonalds.png@@', alt: "McDonald's", w: 62, h: 42 },
         { src: '@@A:images/logo-microsoft.png@@', alt: 'Microsoft', w: 110, h: 24 },
         { src: '@@A:images/logo-pfizer.png@@', alt: 'Pfizer', w: 80, h: 33 },
-        { src: '@@A:images/logo-progressive.png@@', alt: 'Progressive', w: 140, h: 17 },
         { src: '@@A:images/logo-white-prudential.png@@', alt: 'Prudential', w: 106, h: 24 },
         { src: '@@A:images/logo-white-ross.png@@', alt: 'Ross', w: 80, h: 32 },
         { src: '@@A:images/logo-tmobile.png@@', alt: 'T-Mobile', w: 112, h: 23 },
         { src: '@@A:images/logo-white-tiaa.png@@', alt: 'TIAA', w: 99, h: 26 },
-        { src: '@@A:images/logo-toyota.png@@', alt: 'Toyota', w: 125, h: 21 },
         { src: '@@A:images/logo-white-hhs.png@@', alt: 'US Dept of Health & Human Services', w: 44, h: 44 },
         { src: '@@A:images/logo-verizon.png@@', alt: 'Verizon', w: 108, h: 24 },
         { src: '@@A:images/logo-walmart.png@@', alt: 'Walmart', w: 105, h: 25 },
-        { src: '@@A:images/logo-white-webmd.png@@', alt: 'WebMD', w: 107, h: 24 },
-        { src: '@@A:images/logo-xbox.png@@', alt: 'Xbox', w: 94, h: 28 }
-      ],
+        { src: '@@A:images/logo-white-webmd.png@@', alt: 'WebMD', w: 107, h: 24 }
+        ],
       clientCount: 39,
-            moreClients: 'Plus DMV Kiosks · Eggo · Les Schwab · Tremfya · US Office of Infectious Disease Prevention',
+            moreClients: 'Plus DMV Kiosks · Eggo · Les Schwab · US Office of Infectious Disease Prevention',
       dCount: demos.length + ' demos',
       dIndex: String(di + 1).padStart(2, '0') + ' / ' + String(demos.length).padStart(2, '0'),
       dCur: { t: dc.t },
@@ -1941,7 +1941,7 @@ class Component extends DCLogic {
       ],
       // REPS: who to contact for what
       reps: [
-        { k: 'Union games', agency: 'SBV Talent', name: 'Michael Clifford', email: 'mclifford@sbvtalent.com' },
+        { k: 'Video games', agency: 'SBV Talent', name: 'Michael Clifford', email: 'mclifford@sbvtalent.com' },
         { k: 'Indies & all other VO', agency: 'ACM Talent', name: 'Melanie Thomas', email: 'mthomas@acmtalent.com' },
         { k: 'International projects', agency: 'Voice Fox UK', name: 'Emily Dean', email: 'info@voicefox.co.uk' }
       ].map((p) => ({ ...p, copyLabel: this.state.copiedRep === p.email ? 'Copied!' : 'Copy email', copy: () => { sgCopy(p.email); this.setState({ copiedRep: p.email }); clearTimeout(this.rt); this.rt = setTimeout(() => this.setState({ copiedRep: null }), 2200); } })),

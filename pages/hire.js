@@ -1828,12 +1828,12 @@ class Component extends DCLogic {
       spots: [
         { brand: 'JC Penney', kind: 'Brand voice', vids: ['5A6mYD1p4zk', '2lM7fR_mwjY', 'nW4Al7wzknk', 'S-Jf4J6FTV8'] },
         { brand: 'Clorox', kind: 'TV', vids: ['rPGm_7oUmuk', 'PkI3dSXdCPc'] },
+        { brand: 'Toyota', kind: 'TV', vids: ['-rLKfjLH57E', 'bwgZfrA4bkQ'] },
         { brand: 'Progressive', kind: 'TV', vids: ['EfWaH-c8Xys'] },
         { brand: 'Xbox', kind: 'TV', vids: ['Ij19McAONjg'] },
         { brand: 'Jumex', kind: 'TV', vids: ['tCtEDukHyPA'] },
         { brand: 'ZipRecruiter', kind: 'TV', vids: ['ClhBprBfcqE'] },
-        { brand: 'Tremfya', kind: 'TV', vids: [] },
-        { brand: 'Toyota', kind: 'TV', vids: [] }
+        { brand: 'Tremfya', kind: 'TV', vids: [] }
       ].map((v, i) => spotCard(this, v, 's' + i)),
       // POLITICAL: first one shows first
       polSpots: [

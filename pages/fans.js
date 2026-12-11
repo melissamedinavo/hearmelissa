@@ -1420,6 +1420,7 @@ function inkSetup(sc) {
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(rebuild);
   setTimeout(rebuild, 400); setTimeout(rebuild, 1600);
   sc.__inkRebuild = rebuild;
+  if (window.ResizeObserver && !page.__inkRO) { let lastH = page.offsetHeight; page.__inkRO = new ResizeObserver(() => { const h = page.offsetHeight; if (Math.abs(h - lastH) > 2) { lastH = h; rebuild(); } }); page.__inkRO.observe(page); } // redraw the red line when the page grows or shrinks (show more, videos, late images)
   if (!sc.__show) {
     let si = 0;
     sc.__show = setInterval(() => {
